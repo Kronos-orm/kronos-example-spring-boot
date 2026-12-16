@@ -2,7 +2,7 @@ package com.kotlinorm.api
 
 import com.kotlinorm.orm.delete.delete
 import com.kotlinorm.orm.insert.insert
-import com.kotlinorm.orm.select.select
+import com.kotlinorm.orm.select.map
 import com.kotlinorm.orm.update.update
 import com.kotlinorm.pojo.User
 import org.springframework.http.HttpStatus
@@ -23,11 +23,11 @@ import org.springframework.web.bind.annotation.RestController
 class UserRestController {
 
     @GetMapping
-    fun list(): List<User> = User().select().toList()
+    fun list(): List<User> = User().map().toList()
 
     @GetMapping("/{id}")
     fun get(@PathVariable id: Int): ResponseEntity<User> {
-        val one = User().select().where { it.id == id }.firstOrNull()
+        val one = User().map().where { it.id == id }.firstOrNull()
         return ResponseEntity.ok(one)
     }
 
@@ -47,13 +47,13 @@ class UserRestController {
         val created = u.insert().withId().execute().lastInsertId
 
         return ResponseEntity.status(HttpStatus.CREATED).body(
-            User(created!!.toInt()).select().where().first()
+            User(created!!.toInt()).map().where().first()
         )
     }
 
     @PutMapping("/{id}")
     fun update(@PathVariable id: Int, @RequestBody body: SaveUserReq): ResponseEntity<Void> {
-        User().select().where { it.id == id }.firstOrNull() ?: return ResponseEntity.notFound().build()
+        User().map().where { it.id == id }.firstOrNull() ?: return ResponseEntity.notFound().build()
         val enabled = body.enabled != false
         val u = User(id = id)
         u.update().set {

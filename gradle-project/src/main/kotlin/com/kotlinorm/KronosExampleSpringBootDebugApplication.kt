@@ -3,7 +3,7 @@ package com.kotlinorm
 import com.kotlinorm.enums.KLoggerType
 import com.kotlinorm.interfaces.KronosDataSourceWrapper
 import com.kotlinorm.kronosSpringDemo.util.JsonResolverUtil
-import com.kotlinorm.orm.ddl.table
+import com.kotlinorm.orm.ddl.schema
 import com.kotlinorm.pojo.User
 import jakarta.annotation.PostConstruct
 import org.springframework.boot.autoconfigure.SpringBootApplication
@@ -41,5 +41,5 @@ fun main(args: Array<String>) {
 }
 
 fun sync() {
-    Kronos.dataSource().table.syncTable<User>()
+    Kronos.dataSource().schema.syncTable<User>()
 }

@@ -1,8 +1,8 @@
 package com.kotlinorm
 
-import com.kotlinorm.orm.ddl.table
+import com.kotlinorm.orm.ddl.schema
 import com.kotlinorm.orm.delete.delete
-import com.kotlinorm.orm.select.select
+import com.kotlinorm.orm.select.map
 import com.kotlinorm.transaction.TransactionAccount
 import com.kotlinorm.transaction.TransactionAudit
 import com.kotlinorm.transaction.TransactionExampleService
@@ -23,8 +23,8 @@ class SpringTransactionIntegrationTests @Autowired constructor(
 
     @BeforeAll
     fun createTables() {
-        Kronos.dataSource().table.syncTable<TransactionAccount>()
-        Kronos.dataSource().table.syncTable<TransactionAudit>()
+        Kronos.dataSource().schema.syncTable<TransactionAccount>()
+        Kronos.dataSource().schema.syncTable<TransactionAudit>()
     }
 
     @BeforeEach
@@ -75,7 +75,7 @@ class SpringTransactionIntegrationTests @Autowired constructor(
     }
 
     private fun assertRows(accountCount: Int, auditCount: Int) {
-        assertEquals(accountCount, TransactionAccount().select().toList().size)
-        assertEquals(auditCount, TransactionAudit().select().toList().size)
+        assertEquals(accountCount, TransactionAccount().map().toList().size)
+        assertEquals(auditCount, TransactionAudit().map().toList().size)
     }
 }
