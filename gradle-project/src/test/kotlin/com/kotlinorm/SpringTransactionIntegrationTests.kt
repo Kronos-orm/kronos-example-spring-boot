@@ -2,7 +2,7 @@ package com.kotlinorm
 
 import com.kotlinorm.orm.ddl.schema
 import com.kotlinorm.orm.delete.delete
-import com.kotlinorm.orm.select.map
+import com.kotlinorm.orm.select.select
 import com.kotlinorm.transaction.TransactionAccount
 import com.kotlinorm.transaction.TransactionAudit
 import com.kotlinorm.transaction.TransactionExampleService
@@ -75,7 +75,7 @@ class SpringTransactionIntegrationTests @Autowired constructor(
     }
 
     private fun assertRows(accountCount: Int, auditCount: Int) {
-        assertEquals(accountCount, TransactionAccount().map().toList().size)
-        assertEquals(auditCount, TransactionAudit().map().toList().size)
+        assertEquals(accountCount, TransactionAccount().select().toList().size)
+        assertEquals(auditCount, TransactionAudit().select().toList().size)
     }
 }

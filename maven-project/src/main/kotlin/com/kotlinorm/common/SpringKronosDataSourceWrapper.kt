@@ -43,24 +43,28 @@ class SpringKronosDataSourceWrapper(
 
     override fun batchUpdate(task: KronosAtomicBatchTask): IntArray = delegate.batchUpdate(task)
 
-    override fun transact(
+    override fun <T> transact(
         isolation: TransactionIsolation?,
         timeout: Int?,
-        block: TransactionScope.() -> Any?
-    ): Any? {
+        block: TransactionScope.() -> T
+    ): T {
         val definition = DefaultTransactionDefinition().apply {
             propagationBehavior = TransactionDefinition.PROPAGATION_REQUIRED
             isolation?.let { isolationLevel = it.level }
             timeout?.let { this.timeout = it }
         }
 
-        return TransactionTemplate(transactionManager, definition).execute {
+        val result = TransactionTemplate(transactionManager, definition).execute {
             val connection = DataSourceUtils.getConnection(dataSource)
             try {
-                TransactionScope(connection).block()
+                TransactionResult(TransactionScope(connection).block())
             } finally {
                 DataSourceUtils.releaseConnection(connection, dataSource)
             }
         }
+        return checkNotNull(result).value
     }
+
+    /** A successful transaction may itself return null. */
+    private data class TransactionResult<T>(val value: T)
 }

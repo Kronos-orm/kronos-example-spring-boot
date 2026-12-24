@@ -1,5 +1,6 @@
 package com.kotlinorm
 
+import com.kotlinorm.beans.config.Naming
 import com.kotlinorm.enums.KLoggerType
 import com.kotlinorm.interfaces.KronosDataSourceWrapper
 import com.kotlinorm.kronosSpringDemo.util.JsonResolverUtil
@@ -27,8 +28,8 @@ class KronosSpringDemoApplication(
         KronosLoggerApp.detectLoggerImplementation()
         with(Kronos) {
             dataSource = { wrapper }
-            fieldNamingStrategy = lineHumpNamingStrategy
-            tableNamingStrategy = lineHumpNamingStrategy
+            naming.column = Naming.LINE_HUMP
+            naming.table = Naming.LINE_HUMP
             logging.type = KLoggerType.SLF4J_LOGGER
             registerValueCodec(JsonResolverUtil.codec)
         }
