@@ -1,6 +1,6 @@
 package com.kotlinorm
 
-import com.kotlinorm.orm.ddl.table
+import com.kotlinorm.orm.ddl.schema
 import com.kotlinorm.orm.delete.delete
 import com.kotlinorm.orm.select.select
 import com.kotlinorm.transaction.TransactionAccount
@@ -23,8 +23,8 @@ class SpringTransactionIntegrationTests @Autowired constructor(
 
     @BeforeAll
     fun createTables() {
-        Kronos.dataSource().table.syncTable<TransactionAccount>()
-        Kronos.dataSource().table.syncTable<TransactionAudit>()
+        Kronos.dataSource().schema.syncTable<TransactionAccount>()
+        Kronos.dataSource().schema.syncTable<TransactionAudit>()
     }
 
     @BeforeEach

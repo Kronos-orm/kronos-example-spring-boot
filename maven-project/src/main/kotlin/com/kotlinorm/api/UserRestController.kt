@@ -1,9 +1,8 @@
 package com.kotlinorm.api
 
-import com.kotlinorm.orm.delete.delete
 import com.kotlinorm.orm.insert.insert
+import com.kotlinorm.orm.select.where
 import com.kotlinorm.orm.select.select
-import com.kotlinorm.orm.update.update
 import com.kotlinorm.pojo.User
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
@@ -38,7 +37,7 @@ class UserRestController {
         )
         u.insert().execute()
         // Return the created entity (with generated id)
-        val created = User().select().where { it.username == body.username }.toList().maxByOrNull { it.id ?: 0 }
+        val created = User().where { it.username == body.username }.toList().maxByOrNull { it.id ?: 0 }
         return ResponseEntity.status(HttpStatus.CREATED).body(created ?: u)
     }
 
@@ -46,18 +45,17 @@ class UserRestController {
     fun update(@PathVariable id: Int, @RequestBody body: SaveUserReq): ResponseEntity<Void> {
         User().select().where { it.id == id }.firstOrNull() ?: return ResponseEntity.notFound().build()
         val enabled = body.enabled != false
-        val u = User(id = id)
-        u.update().set {
+        User().where { it.id == id }.update {
             it.username = body.username
             it.password = body.password
             it.enabled = enabled
-        }.by { it.id }.execute()
+        }.execute()
         return ResponseEntity.noContent().build()
     }
 
     @DeleteMapping("/{id}")
     fun delete(@PathVariable id: Int): ResponseEntity<Void> {
-        User(id = id).delete().execute()
+        User().where { it.id == id }.delete().execute()
         return ResponseEntity.noContent().build()
     }
 }
